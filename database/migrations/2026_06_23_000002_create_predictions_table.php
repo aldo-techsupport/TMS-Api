@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('predictions', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('reading_id')->constrained()->onDelete('cascade');
+            $table->string('device_id');
+            $table->float('predicted_current');
+            $table->enum('spike_status', ['NORMAL', 'WARNING', 'CRITICAL']);
+            $table->timestamps();
+
+            $table->index('device_id');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('predictions');
+    }
+};
