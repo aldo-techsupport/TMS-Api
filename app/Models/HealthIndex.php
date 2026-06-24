@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class HealthIndex extends Model
 {
+    protected $table = 'health_indexes';
+
     protected $fillable = [
         'reading_id',
         'device_id',
